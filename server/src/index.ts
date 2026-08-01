@@ -50,6 +50,22 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/reservations', reservationRoutes);
 
+// Root endpoint for API information
+app.get('/', (_req: express.Request, res: express.Response) => {
+  res.json({
+    name: 'GourmetOS Restaurant SaaS API',
+    status: 'online',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      config: '/api/config',
+      products: '/api/products',
+      categories: '/api/categories',
+      reservations: '/api/reservations',
+    },
+  });
+});
+
 // Health check endpoint
 app.get('/api/health', (_req: express.Request, res: express.Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
