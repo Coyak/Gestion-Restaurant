@@ -1,0 +1,19 @@
+# Archivos de entorno y secretos
+.env
+.env.local
+
+# Dependencias
+node_modules/
+
+# Builds de producción
+dist/
+build/
+
+# Base de datos SQLite y Prisma
+*.db
+*.db-journal
+
+# Logs y SO
+*.log
+.DS_Store
+.vscode/
